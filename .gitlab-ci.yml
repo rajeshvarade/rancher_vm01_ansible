@@ -1,0 +1,31 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+
+  image: ubuntu:24.04
+
+  before_script:
+    - apt-get update
+    - apt-get install -y openssh-client ansible
+
+    - mkdir -p ~/.ssh
+
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+
+    - ssh-keyscan -H $VM01_HOST >> ~/.ssh/known_hosts
+
+
+
+  script:
+    # - ansible -i inventory.ini all -m ping
+    # - ansible-playbook -i inventory.ini rancher.yml
+    #########################################################
+    # - ansible-inventory -i inventory.yml --list
+    # - ansible -i inventory.yml all -m ping
+    # - ansible-playbook -i inventory.yml deploy.yml    
+#########################################################
+    - ansible -i inventory.ini rancherserver -m ping -e ansible_host=$VM01_HOST -e ansible_user=$VM01_USER --private-key ~/.ssh/id_ed25519
+    - ansible-playbook -i inventory.ini rancher.yml -e ansible_host=$VM01_HOST -e ansible_user=$VM01_USER --private-key ~/.ssh/id_ed25519

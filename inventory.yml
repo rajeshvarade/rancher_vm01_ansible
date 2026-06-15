@@ -1,0 +1,8 @@
+all:
+  children:
+    rancherserver:
+      hosts:
+        vm01:
+          ansible_host: "{{ lookup('ansible.builtin.env', 'VM01_HOST') }}"
+          ansible_user: "{{ lookup('ansible.builtin.env', 'VM01_USER') }}"
+          ansible_ssh_private_key_file: ~/.ssh/id_ed25519

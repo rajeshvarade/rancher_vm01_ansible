@@ -1,0 +1,18 @@
+---
+- hosts: vm01
+  become: yes
+
+  tasks:
+
+    - name: Install Docker
+      shell: curl -fsSL https://get.docker.com | sh
+
+    - name: Start Rancher
+      docker_container:
+        name: rancher
+        image: rancher/rancher:latest
+        restart_policy: unless-stopped
+        published_ports:
+          - "80:80"
+          - "443:443"
+        state: started
